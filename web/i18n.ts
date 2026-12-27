@@ -1,6 +1,6 @@
 export type Lang = 'en' | 'es' | 'fr';
 const en = {
-  demo: 'Demo project. This surf school is not real and no booking is sent.',
+  demo: 'Demo project. This surf school is not real: please don’t enter personal data.',
   title: 'Pick a wave, we bring the board',
   intro: 'Small groups, wetsuit and board included. Choose a lesson, a day and a time.',
   mine: 'My bookings',
@@ -32,6 +32,8 @@ const en = {
   errName: 'Write your name',
   errEmail: 'Check the email address',
   errSession: 'Choose a time with places left',
+  errServer: 'The server isn’t answering. Try again: you won’t be booked twice',
+  cancelled: 'Cancelled',
   errPeople: 'There are not enough places at this time',
   done: 'Booked. See you on the beach',
   calendar: 'Add to calendar',
@@ -47,7 +49,7 @@ const en = {
 };
 type Text = typeof en;
 const es: Text = {
-  demo: 'Proyecto de muestra. Esta escuela de surf no existe y no se envía ninguna reserva.',
+  demo: 'Proyecto de muestra. Esta escuela de surf no existe: no escribas datos personales.',
   title: 'Tú eliges la ola, nosotros la tabla',
   intro: 'Grupos pequeños, con neopreno y tabla incluidos. Elige clase, día y hora.',
   mine: 'Mis reservas',
@@ -79,6 +81,8 @@ const es: Text = {
   errName: 'Escribe tu nombre',
   errEmail: 'Revisa el correo',
   errSession: 'Elige una hora con plazas',
+  errServer: 'El servidor no responde. Inténtalo otra vez: no se duplicará la reserva',
+  cancelled: 'Cancelada',
   errPeople: 'No quedan tantas plazas a esa hora',
   done: 'Reservado. Nos vemos en la playa',
   calendar: 'Añadir al calendario',
@@ -93,7 +97,7 @@ const es: Text = {
   places: 'personas',
 };
 const fr: Text = {
-  demo: 'Projet de démonstration. Cette école de surf n’existe pas et aucune réservation n’est envoyée.',
+  demo: 'Projet de démonstration. Cette école de surf n’existe pas : n’entrez pas de données personnelles.',
   title: 'À vous la vague, à nous la planche',
   intro:
     'Petits groupes, combinaison et planche comprises. Choisissez un cours, un jour et une heure.',
@@ -126,6 +130,8 @@ const fr: Text = {
   errName: 'Écrivez votre nom',
   errEmail: 'Vérifiez l’adresse e-mail',
   errSession: 'Choisissez une heure avec des places',
+  errServer: 'Le serveur ne répond pas. Réessayez : la réservation ne sera pas faite deux fois',
+  cancelled: 'Annulée',
   errPeople: 'Il n’y a pas assez de places à cette heure',
   done: 'C’est réservé. À bientôt sur la plage',
   calendar: 'Ajouter au calendrier',
