@@ -1,0 +1,382 @@
+:root {
+  --foam: #fff6e8;
+  --ink: #17313a;
+  --deep: #0c5d6b;
+  --sea: #1f9a9a;
+  --coral: #d8432a;
+  --sun: #ffe14d;
+  --line: #d9cbb4;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--foam);
+  color: var(--ink);
+  font:
+    17px/1.5 'Figtree Variable',
+    system-ui,
+    sans-serif;
+}
+h1,
+h2,
+h3,
+.logo,
+legend,
+.card strong {
+  font-family: 'Gabarito Variable', 'Trebuchet MS', sans-serif;
+  line-height: 1.08;
+  margin: 0;
+}
+p {
+  margin: 0;
+}
+small {
+  font-size: 14px;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible,
+label:has(input:focus-visible) {
+  outline: 3px solid var(--coral);
+  outline-offset: 2px;
+}
+.demo {
+  background: var(--ink);
+  color: var(--foam);
+  padding: 8px max(5vw, 16px);
+  font-size: 14px;
+}
+header {
+  position: relative;
+  isolation: isolate;
+  padding: 20px max(5vw, 16px) 150px;
+  min-height: 500px;
+  overflow: hidden;
+}
+.sea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.logo {
+  font-size: 32px;
+  margin-right: auto;
+}
+nav button {
+  border: 0;
+  background: #fff6e8;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.langs {
+  display: flex;
+  background: #fff6e8;
+  border-radius: 10px;
+}
+.langs [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--foam);
+}
+h1 {
+  font-size: clamp(38px, 5vw, 62px);
+  max-width: 10.5em;
+  margin-top: 44px;
+  text-wrap: balance;
+}
+header > p {
+  max-width: 27em;
+  margin-top: 14px;
+  font-size: 19px;
+}
+main {
+  padding: 0 max(5vw, 16px) 64px;
+  margin-top: -92px;
+  position: relative;
+}
+form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 28px;
+  background: #fff;
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 10px 0 #e9dcc4;
+}
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 26px;
+}
+legend {
+  font-size: 22px;
+  font-weight: 700;
+  padding: 0;
+  margin-bottom: 12px;
+}
+label input[type='radio'] {
+  position: absolute;
+  opacity: 0;
+}
+.lessons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border-radius: 16px;
+  cursor: pointer;
+  background: #ffe3c9;
+}
+.card.improver {
+  background: #c9ece6;
+}
+.card.private {
+  background: #fff0a3;
+}
+.card strong {
+  font-size: 23px;
+}
+.card span {
+  font-size: 15px;
+  flex: 1;
+}
+.card em {
+  font:
+    700 26px 'Gabarito Variable',
+    sans-serif;
+  margin-top: 8px;
+}
+.card:has(:checked) {
+  box-shadow: inset 0 0 0 4px var(--ink);
+}
+.days,
+.times {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px;
+}
+.days {
+  scrollbar-width: thin;
+}
+.days label,
+.times label {
+  position: relative;
+  flex: 1 0 62px;
+  text-align: center;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 4px;
+  cursor: pointer;
+  display: grid;
+}
+.days b,
+.times b {
+  font-size: 20px;
+}
+.times label {
+  flex: 1 0 96px;
+}
+.rest,
+.full,
+.closed {
+  color: #6d6a63;
+  background: #f3ede2;
+}
+.times .full,
+.times .closed {
+  cursor: not-allowed;
+}
+.days label:has(:checked),
+.times label:has(:checked) {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: #fff;
+}
+aside {
+  background: var(--deep);
+  color: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-self: start;
+}
+aside h2 {
+  font-size: 30px;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.stepper span {
+  margin-right: auto;
+}
+.stepper button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 24px;
+  cursor: pointer;
+}
+.stepper button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+output {
+  font-size: 24px;
+  font-weight: 700;
+  min-width: 1.4em;
+  text-align: center;
+}
+.field {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+}
+.field input {
+  height: 46px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 0 12px;
+  background: #fff;
+  color: var(--ink);
+  width: 100%;
+}
+.field [aria-invalid='true'] {
+  border-color: var(--sun);
+}
+.error {
+  color: #a82d17;
+  font-weight: 600;
+  font-size: 15px;
+}
+aside .error {
+  color: var(--sun);
+  margin-top: -8px;
+}
+.sum {
+  display: flex;
+  justify-content: space-between;
+}
+.total {
+  font:
+    700 30px 'Gabarito Variable',
+    sans-serif;
+  border-top: 2px solid #ffffff55;
+  padding-top: 12px;
+}
+.main {
+  border: 0;
+  background: var(--sun);
+  color: var(--ink);
+  font-weight: 700;
+  min-height: 52px;
+  border-radius: 12px;
+  padding: 0 22px;
+  cursor: pointer;
+  font-size: 18px;
+}
+.list {
+  background: #fff;
+  border-radius: 22px;
+  padding: 32px;
+  box-shadow: 0 10px 0 #e9dcc4;
+  min-height: 260px;
+}
+.list h2 {
+  font-size: 34px;
+  margin-bottom: 18px;
+}
+article {
+  border-top: 2px solid var(--line);
+  padding: 18px 0;
+}
+article h3 {
+  font-size: 23px;
+  margin-bottom: 4px;
+}
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 12px;
+}
+.ghost {
+  background: none;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  min-height: 48px;
+  padding: 0 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  form {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px;
+  }
+}
+@media (max-width: 600px) {
+  header {
+    min-height: 560px;
+    padding-bottom: 300px;
+  }
+  h1 {
+    margin-top: 26px;
+  }
+  .lessons {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .logo {
+    flex-basis: 100%;
+  }
+  .times {
+    flex-wrap: wrap;
+  }
+}
+label:has(input:not([type='radio']):focus-visible) {
+  outline: 0;
+}
+aside :focus-visible {
+  outline-color: var(--sun);
+}
+@media (max-width: 600px) {
+  header {
+    background: #ffc193;
+    min-height: 600px;
+  }
+  .sea {
+    top: auto;
+    bottom: 0;
+    height: 330px;
+  }
+}
