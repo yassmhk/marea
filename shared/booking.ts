@@ -14,8 +14,8 @@ export interface Booking {
   time: string;
   people: number;
   name: string;
-  email: string;
   totalCents: number;
+  cancelled: boolean;
 }
 export interface Session {
   time: string;
@@ -47,6 +47,8 @@ export const LESSONS: Lesson[] = [
     times: ['10:00', '13:00', '15:00', '19:00'],
   },
 ];
+/** Bookings open two weeks ahead, today included. */
+export const DAYS_AHEAD = 14;
 export const CUTOFF_HOURS = 2;
 export const FREE_CANCEL_HOURS = 24;
 export const GROUP_SIZE = 4;
@@ -82,6 +84,12 @@ function offsetAt(ms: number): number {
   );
 }
 
+/** The opposite of toInstant: the date and time that a clock at the school shows. */
+export function toSchoolTime(instant: Date): { date: string; time: string } {
+  const local = new Date(instant.getTime() + offsetAt(instant.getTime())).toISOString();
+  return { date: local.slice(0, 10), time: local.slice(11, 16) };
+}
+
 /** Today's date at the school, wherever the visitor is. */
 export const schoolToday = (now: Date): string =>
   new Intl.DateTimeFormat('en-CA', { timeZone: ZONE }).format(now);
@@ -93,26 +101,21 @@ export function addDays(date: string, days: number): string {
 /** The school rests on Mondays. */
 export const isRestDay = (date: string): boolean => new Date(`${date}T12:00:00Z`).getUTCDay() === 1;
 
-/** Places already taken in the demo, always the same for a given session. */
-export function demoTaken(lesson: Lesson, date: string, time: string): number {
-  let h = 7;
-  for (const c of lesson.id + date + time) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  return h % (lesson.capacity + 1);
+export function isBookableDate(date: string, now: Date): boolean {
+  const today = schoolToday(now);
+  return date >= today && date < addDays(today, DAYS_AHEAD) && !isRestDay(date);
 }
 
+/** The sessions of one day. `taken` says how many places are gone at each time. */
 export function sessionsFor(
   lesson: Lesson,
   date: string,
-  bookings: Booking[],
+  taken: ReadonlyMap<string, number>,
   now: Date,
-  taken = demoTaken,
 ): Session[] {
-  if (isRestDay(date)) return [];
+  if (!isBookableDate(date, now)) return [];
   return lesson.times.map((time) => {
-    const mine = bookings
-      .filter((b) => b.lesson === lesson.id && b.date === date && b.time === time)
-      .reduce((n, b) => n + b.people, 0);
-    const left = Math.max(0, lesson.capacity - taken(lesson, date, time) - mine);
+    const left = Math.max(0, lesson.capacity - (taken.get(time) ?? 0));
     const tooLate = toInstant(date, time).getTime() - now.getTime() < CUTOFF_HOURS * HOUR;
     return { time, left, status: tooLate ? 'closed' : left === 0 ? 'full' : 'open' };
   });

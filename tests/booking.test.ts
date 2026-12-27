@@ -1,20 +1,22 @@
 import { describe, expect, it } from 'vitest';
 import {
   addDays,
+  isBookableDate,
   canCancelFree,
   lessonById,
   quote,
   schoolToday,
+  toSchoolTime,
   sessionsFor,
   toIcs,
   toInstant,
   validate,
   type Booking,
-} from '../src/booking';
-import { TEXT } from '../src/i18n';
+} from '../shared/booking';
+import { TEXT } from '../web/i18n';
 
 const first = lessonById('first');
-const none = () => 0;
+const taken = (places: number) => new Map([['09:30', places]]);
 const booking: Booking = {
   id: 'a1',
   lesson: 'first',
@@ -22,10 +24,10 @@ const booking: Booking = {
   time: '09:30',
   people: 3,
   name: 'Ana',
-  email: 'ana@example.com',
   totalCents: 10500,
+  cancelled: false,
 };
-const early = new Date('2026-07-01T00:00:00Z');
+const early = new Date('2026-07-05T00:00:00Z');
 
 describe('time at the school', () => {
   it('uses summer and winter offsets', () => {
@@ -36,33 +38,36 @@ describe('time at the school', () => {
     expect(toInstant('2026-03-29', '09:30').toISOString()).toBe('2026-03-29T07:30:00.000Z');
     expect(toInstant('2026-10-25', '09:30').toISOString()).toBe('2026-10-25T08:30:00.000Z');
   });
+  it('goes back to the time on the school clock', () => {
+    expect(toSchoolTime(new Date('2026-07-15T22:30:00Z'))).toEqual({
+      date: '2026-07-16',
+      time: '00:30',
+    });
+  });
   it('knows it is already tomorrow at the school', () => {
     expect(schoolToday(new Date('2026-07-15T22:30:00Z'))).toBe('2026-07-16');
     expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
   });
 });
 describe('sessions', () => {
-  it('takes existing bookings off the places left', () => {
-    expect(sessionsFor(first, '2026-07-15', [booking], early, none)[0]).toEqual({
-      time: '09:30',
-      left: 5,
-      status: 'open',
-    });
+  const first930 = (places: number, now: Date) =>
+    sessionsFor(first, '2026-07-15', taken(places), now)[0];
+  it('takes the places gone off the capacity', () => {
+    expect(first930(3, early)).toEqual({ time: '09:30', left: 5, status: 'open' });
   });
   it('marks a session full, never negative', () => {
-    expect(sessionsFor(first, '2026-07-15', [booking], early, () => 7)[0]).toMatchObject({
-      left: 0,
-      status: 'full',
-    });
+    expect(first930(9, early)).toMatchObject({ left: 0, status: 'full' });
   });
   it('closes booking two hours before the start', () => {
-    const at = (iso: string) =>
-      sessionsFor(first, '2026-07-15', [], new Date(iso), none)[0]!.status;
-    expect(at('2026-07-15T05:30:00Z')).toBe('open');
-    expect(at('2026-07-15T05:30:01Z')).toBe('closed');
+    expect(first930(0, new Date('2026-07-15T05:30:00Z'))?.status).toBe('open');
+    expect(first930(0, new Date('2026-07-15T05:30:01Z'))?.status).toBe('closed');
   });
-  it('has no sessions on Mondays', () =>
-    expect(sessionsFor(first, '2026-07-13', [], early, none)).toEqual([]));
+  it('opens two weeks ahead, except on Mondays', () => {
+    const now = new Date('2026-07-01T10:00:00Z');
+    const bookable = (date: string) => isBookableDate(date, now);
+    expect(['2026-07-01', '2026-07-14'].map(bookable)).toEqual([true, true]);
+    expect(['2026-06-30', '2026-07-15', '2026-07-13'].map(bookable)).toEqual([false, false, false]);
+  });
 });
 describe('price', () => {
   it('gives 10% off from four people', () => {
